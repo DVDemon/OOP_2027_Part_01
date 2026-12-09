@@ -59,6 +59,7 @@ struct CountingAllocator {
 
     T* allocate(std::size_t n) {
         ++mem::allocations;
+        //std::cout << "allocate:" << (n * sizeof(T)) << std::endl;
         mem::bytes += n * sizeof(T);
         return std::allocator<T>{}.allocate(n);
     }

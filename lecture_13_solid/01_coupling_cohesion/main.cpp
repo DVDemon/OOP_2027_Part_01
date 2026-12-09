@@ -56,6 +56,16 @@ public:
     }
 };
 
+class MAI_PlainTextFormatter : public IFormatter {
+public:
+    void render(const std::vector<std::string>& data) const override {
+        std::cout << "=== МАИ the Best ===\n";
+        for (const auto& row : data) {
+            std::cout << "  " << row << '\n';
+        }
+    }
+};
+
 // --- Высокосвязный класс со слабой связанностью ---
 // Report делает одно дело: соединяет источник данных и форматтер.
 class Report {
@@ -74,7 +84,7 @@ public:
 
 int main() {
     SalesDataSource source;
-    PlainTextFormatter formatter;
+    MAI_PlainTextFormatter formatter;
 
     // Подставляем зависимости снаружи. Чтобы сменить БД или формат,
     // достаточно передать другую реализацию — Report не меняется.

@@ -59,6 +59,13 @@ public:
     }
 };
 
+class MaxSender : public INotificationSender {
+public:
+    void send(const std::string& message) override {
+        std::cout << "[MAXXXX] " << message << '\n';
+    }
+};
+
 // DIP: сервис зависит от абстракций (форматтер + список отправителей),
 // а не от конкретных каналов.
 class NotificationService {
@@ -88,6 +95,8 @@ int main() {
     service.add_sender(std::make_unique<EmailSender>());
     service.add_sender(std::make_unique<SmsSender>());
     service.add_sender(std::make_unique<TelegramSender>());  // OCP: добавили канал
+
+    service.add_sender(std::make_unique<MaxSender>());
 
     service.notify("Заказ отгружен");
 
